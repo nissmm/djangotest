@@ -1,5 +1,10 @@
-<ul>
-	{%for genre in genres%}
-		<li>{{genre.name}}</li>
-	{%endfor%}
-</ul>
+{% extends "polls/base.html" %}
+
+
+{% block content %}
+	<ul>
+		{%for genre in genres%}
+			<li>{{genre.name}}</li>
+		{%endfor%}
+	</ul>
+{% endblock content %}
