@@ -5,7 +5,9 @@
 	<ul>
 		{%for anime in animes%}
 			<li>{{anime}}
-				<a href="{% url 'anime:delete_anime' anime.pk %}">delete</a>
+				{# anime/anime/<id>/delete #}
+				<a href="{% url 'anime:anime_delete' anime.pk %}">delete</a>
+				<a href="{% url 'anime:anime_detail' anime.pk %}">detail</a>
 			</li>
 		{%endfor%}
 	</ul>

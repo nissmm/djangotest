@@ -4,31 +4,37 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+    >
     <title>My Website</title>
   </head>
-  <body>
+  <body class="container">
 
     {# LINKS START #}
-    <ul>
-      <li>
-        <a href="{% url 'anime:genre_list' %}">anime genres</a>
-      </li>
-      <li>
-        <a href="{% url 'anime:create_genre' %}">create genre</a>
-      </li>
-      <li>
-        <a href="{% url 'anime:anime_list' %}">animes</a>
-      </li>
-      <li>
-        <a href="{% url 'anime:create_anime' %}">create anime</a>
-      </li>
-      <li>
-        <a href="{% url 'anime:studio_list' %}">studios</a>
-      </li>
-      <li>
-        <a href="{% url 'anime:create_studio' %}">create studio</a>
-      </li>
-    </ul>
+    <nav>
+      <ul>
+        <li>
+          <a href="{% url 'anime:genre_list' %}">anime genres list</a>
+        </li>
+        <li>
+          <a href="{% url 'anime:genre_create' %}">anime genres create</a>
+        </li>
+        <li>
+          <a href="{% url 'anime:anime_list' %}">anime list</a>
+        </li>
+        <li>
+          <a href="{% url 'anime:anime_create' %}">anime create</a>
+        </li>
+        <li>
+          <a href="{% url 'anime:studio_list' %}">studios list</a>
+        </li>
+        <li>
+          <a href="{% url 'anime:studio_create' %}">studio create</a>
+        </li>
+      </ul>
+    </nav>
     {# LINKS END #}
 
     <main>{% block content %}{% endblock content %}</main>
