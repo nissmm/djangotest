@@ -1,0 +1,10 @@
+{% extends "polls/base.html" %}
+
+
+{% block content %}
+	<ul>
+		{%for anime in animes%}
+			<li>{{anime.name}}</li>
+		{%endfor%}
+	</ul>
+{% endblock content %}
