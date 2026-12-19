@@ -1,0 +1,10 @@
+{% extends "polls/base.html" %}
+
+
+{% block content %}
+	<ul>
+		{%for studio in studios%}
+			<li>{{studio.name}}</li>
+		{%endfor%}
+	</ul>
+{% endblock content %}

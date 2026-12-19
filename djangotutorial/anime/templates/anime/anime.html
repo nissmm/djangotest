@@ -4,7 +4,9 @@
 {% block content %}
 	<ul>
 		{%for anime in animes%}
-			<li>{{anime.name}}</li>
+			<li>{{anime}}
+				<a href="{% url 'anime:delete_anime' anime.pk %}">delete</a>
+			</li>
 		{%endfor%}
 	</ul>
 {% endblock content %}

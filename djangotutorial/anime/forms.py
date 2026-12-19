@@ -1,5 +1,5 @@
 from django import forms
-from anime.models import Genres, Anime
+from anime.models import Genres, Anime, Studio
 
 class GenreForm(forms.ModelForm):
     class Meta:
@@ -9,4 +9,9 @@ class GenreForm(forms.ModelForm):
 class AnimeForm(forms.ModelForm):
     class Meta:
         model = Anime
+        fields = "__all__"
+
+class StudioForm(forms.ModelForm):
+    class Meta:
+        model = Studio
         fields = "__all__"
