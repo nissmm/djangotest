@@ -17,6 +17,7 @@ urlpatterns = [
     # anime/2/delete
     path("anime/<int:pk>/delete", views.delete_anime, name="anime_delete"),
     path("anime/<int:pk>/detail", views.anime_detail, name="anime_detail"),
+    path("anime/<int:pk>/update", views.update_anime, name="anime_update"),
     path("studio/", views.create_studio, name="studio_create"),
     path("studio/list", views.studio_list, name="studio_list"),
     path("studio/<int:pk>/delete", views.delete_studio, name="studio_delete"),

@@ -62,6 +62,23 @@ def delete_anime(request, pk):
     return redirect("anime:anime_list")
 
 
+def update_anime(request, pk):
+    anime = Anime.objects.get(pk=pk)
+    
+    if request.method == "GET":
+        form = AnimeForm(instance=anime)
+        return render(request, "anime/create_anime.html", {"form" : form})
+
+    if request.method == "POST":
+        form = AnimeForm(request.POST, instance=anime)
+        
+        if form.is_valid():
+            form.save()
+            return redirect("anime:anime_list")
+
+
+
+
 def anime_detail(request, pk):
     anime = Anime.objects.get(pk=pk)
     context = {"anime": anime}

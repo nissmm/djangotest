@@ -8,6 +8,7 @@
 				{# anime/anime/<id>/delete #}
 				<a href="{% url 'anime:anime_delete' anime.pk %}">delete</a>
 				<a href="{% url 'anime:anime_detail' anime.pk %}">detail</a>
+				<a href="{% url 'anime:anime_update' anime.pk %}">update</a>
 			</li>
 		{%endfor%}
 	</ul>
