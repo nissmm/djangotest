@@ -4,7 +4,10 @@
 {% block content %}
 	<ul>
 		{%for studio in studios%}
-			<li>{{studio.name}}</li>
+			<li>{{studio.name}}
+				<a href="{% url 'anime:studio_delete' studio.pk %}">delete</a>
+				<a href="{% url 'anime:studio_detail' studio.pk %}">detail</a>
+			</li>
 		{%endfor%}
 	</ul>
 {% endblock content %}

@@ -4,7 +4,10 @@
 {% block content %}
 	<ul>
 		{%for genre in genres%}
-			<li>{{genre.name}}</li>
+			<li>{{genre.name}}
+				<a href="{% url 'anime:genre_delete' genre.pk %}">delete</a>
+				<a href="{% url 'anime:genre_detail' genre.pk %}">detail</a>
+			</li>
 		{%endfor%}
 	</ul>
 {% endblock content %}

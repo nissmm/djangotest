@@ -53,7 +53,6 @@ def studio_list(request):
     studios = Studio.objects.all()
     return render(request, "anime/studio.html", {"studios": studios})
 
-
 def delete_anime(request, pk):
     # select * from anime where id=pk
     anime = Anime.objects.get(pk=pk)
@@ -67,3 +66,23 @@ def anime_detail(request, pk):
     anime = Anime.objects.get(pk=pk)
     context = {"anime": anime}
     return render(request, "anime/anime_detail.html", context)
+
+def delete_genre(request, pk):
+    genre = Genres.objects.get(pk=pk)
+    genre.delete()
+    return redirect("anime:genre_list")
+
+def genre_detail(request, pk):
+    genre = Genres.objects.get(pk=pk)
+    context = {"genre" : genre}
+    return render(request, "anime/genre_detail.html", context)
+
+def delete_studio(request, pk):
+    studio = Studio.objects.get(pk=pk)
+    studio.delete()
+    return redirect("anime:studio_list")
+
+def studio_detail(request, pk):
+    studio = Studio.objects.get(pk=pk)
+    context = {"studio": studio}
+    return render(request, "anime/studio_detail.html", context)
