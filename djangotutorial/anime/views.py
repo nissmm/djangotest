@@ -98,6 +98,20 @@ def delete_studio(request, pk):
     studio.delete()
     return redirect("anime:studio_list")
 
+def update_studio(request, pk):
+    studio = Studio.objects.get(pk=pk)
+    
+    if request.method == "GET":
+        form = StudioForm(instance=studio)
+        return render(request, "anime/create_studio.html", {"form" : form})
+
+    if request.method == "POST":
+        form = StudioForm(request.POST, instance=studio)
+        
+        if form.is_valid():
+            form.save()
+            return redirect("anime:studio_list")
+
 def studio_detail(request, pk):
     studio = Studio.objects.get(pk=pk)
     context = {"studio": studio}

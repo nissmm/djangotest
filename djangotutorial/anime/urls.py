@@ -20,5 +20,6 @@ urlpatterns = [
     path("studio/", views.create_studio, name="studio_create"),
     path("studio/list", views.studio_list, name="studio_list"),
     path("studio/<int:pk>/delete", views.delete_studio, name="studio_delete"),
-    path("studio/<int:pk>/detail", views.studio_detail, name="studio_detail")
+    path("studio/<int:pk>/detail", views.studio_detail, name="studio_detail"),
+    path("studio/<int:pk>/update", views.update_studio, name="studio_update"),
 ]

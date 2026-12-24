@@ -7,6 +7,7 @@
 			<li>{{studio.name}}
 				<a href="{% url 'anime:studio_delete' studio.pk %}">delete</a>
 				<a href="{% url 'anime:studio_detail' studio.pk %}">detail</a>
+				<a href="{% url 'anime:studio_update' studio.pk %}">update</a>
 			</li>
 		{%endfor%}
 	</ul>
