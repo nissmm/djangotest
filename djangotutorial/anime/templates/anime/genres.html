@@ -7,6 +7,7 @@
 			<li>{{genre.name}}
 				<a href="{% url 'anime:genre_delete' genre.pk %}">delete</a>
 				<a href="{% url 'anime:genre_detail' genre.pk %}">detail</a>
+				<a href="{% url 'anime:genre_update' genre.pk %}">update</a>
 			</li>
 		{%endfor%}
 	</ul>

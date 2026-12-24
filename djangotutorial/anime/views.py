@@ -66,11 +66,27 @@ def anime_detail(request, pk):
     anime = Anime.objects.get(pk=pk)
     context = {"anime": anime}
     return render(request, "anime/anime_detail.html", context)
-
+ 
 def delete_genre(request, pk):
     genre = Genres.objects.get(pk=pk)
     genre.delete()
     return redirect("anime:genre_list")
+
+def update_genre(request, pk):
+    genre = Genres.objects.get(pk=pk)
+    
+    if request.method == "GET":
+        form = GenreForm(instance=genre)
+        return render(request, "anime/create_genres.html", {"form" : form})
+
+    if request.method == "POST":
+        form = GenreForm(request.POST, instance=genre)
+        
+        if form.is_valid():
+            form.save()
+            return redirect("anime:genre_list")
+
+
 
 def genre_detail(request, pk):
     genre = Genres.objects.get(pk=pk)
@@ -86,3 +102,5 @@ def studio_detail(request, pk):
     studio = Studio.objects.get(pk=pk)
     context = {"studio": studio}
     return render(request, "anime/studio_detail.html", context)
+
+
